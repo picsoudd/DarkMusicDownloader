@@ -14,7 +14,15 @@ jobs:
         shell: pwsh
         run: |
           Expand-Archive -Path "DarkMusicDownloader_Windows.zip" -DestinationPath "buildsrc" -Force
-          Get-ChildItem "buildsrc"
+          $app = "buildsrc/dark_music_downloader.py"
+          $source = Get-Content $app -Raw
+          if ($source -notmatch "import imageio_ffmpeg") {
+            $source = $source.Replace("import yt_dlp", ("import yt_dlp" + [Environment]::NewLine + "import imageio_ffmpeg"))
+          }
+          if ($source -notmatch '"ffmpeg_location"') {
+            $source = $source.Replace('"noplaylist": True,', ('"noplaylist": True,' + [Environment]::NewLine + '            "ffmpeg_location": imageio_ffmpeg.get_ffmpeg_exe(),'))
+          }
+          Set-Content -Path $app -Value $source -Encoding utf8
 
       - name: Set up Python on GitHub runner
         uses: actions/setup-python@v5
@@ -26,12 +34,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r buildsrc/requirements.txt
-          python -m pip install pyinstaller
+          python -m pip install pyinstaller imageio-ffmpeg
 
       - name: Build Windows application
         shell: pwsh
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --name DarkMusicDownloader buildsrc/dark_music_downloader.py
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name DarkMusicDownloader --collect-all yt_dlp --collect-all imageio_ffmpeg buildsrc/dark_music_downloader.py
 
       - name: Upload EXE
         uses: actions/upload-artifact@v4
