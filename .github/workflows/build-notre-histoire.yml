@@ -1,0 +1,37 @@
+name: Build Notre histoire
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'NotreHistoire/**'
+      - '.github/workflows/build-notre-histoire.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install and build Windows app
+        working-directory: NotreHistoire
+        run: |
+          npm install
+          npm run dist
+      - name: Package phone version (installable PWA files)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path NotreHistoire/index.html,NotreHistoire/manifest.webmanifest,NotreHistoire/sw.js -DestinationPath Notre-histoire-telephone.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notre-histoire-Windows
+          path: NotreHistoire/dist/Notre-histoire-Windows.exe
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notre-histoire-telephone-PWA
+          path: Notre-histoire-telephone.zip
+          if-no-files-found: error
