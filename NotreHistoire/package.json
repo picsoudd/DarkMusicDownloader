@@ -1,0 +1,32 @@
+{
+  "name": "notre-histoire",
+  "version": "1.0.0",
+  "description": "Compteur de couple",
+  "main": "main.cjs",
+  "scripts": {
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "fr.picsoudd.notrehistoire",
+    "productName": "Notre histoire",
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "main.cjs"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "Notre-histoire-Windows.exe"
+    }
+  }
+}
