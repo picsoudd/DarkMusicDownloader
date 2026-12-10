@@ -16,15 +16,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Install and build Windows app
+      - name: Install dependencies
         working-directory: NotreHistoire
-        run: |
-          npm install
-          npm run dist
-      - name: Package phone version (installable PWA files)
+        run: npm install
+      - name: Create app icons from the default profile picture
+        working-directory: NotreHistoire
         shell: pwsh
         run: |
-          Compress-Archive -Path NotreHistoire/index.html,NotreHistoire/manifest.webmanifest,NotreHistoire/sw.js -DestinationPath Notre-histoire-telephone.zip -Force
+          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/const DEFAULT_AVATAR=(\"data:image\\/jpeg;base64,[^\"]+\");/);if(!m)throw new Error('Default profile image not found');const u=JSON.parse(m[1]);const sharp=require('sharp');const pngToIco=require('png-to-ico');sharp(Buffer.from(u.split(',')[1],'base64')).png().toFile('icon.png').then(async()=>fs.writeFileSync('icon.ico',await pngToIco('icon.png'))).catch(e=>{console.error(e);process.exit(1)})"
+      - name: Build Windows application
+        working-directory: NotreHistoire
+        run: npm run dist
+      - name: Package phone version (PWA files)
+        shell: pwsh
+        run: |
+          Compress-Archive -Path NotreHistoire/index.html,NotreHistoire/manifest.webmanifest,NotreHistoire/sw.js,NotreHistoire/icon.png -DestinationPath Notre-histoire-telephone.zip -Force
       - uses: actions/upload-artifact@v4
         with:
           name: Notre-histoire-Windows
