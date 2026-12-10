@@ -19,9 +19,9 @@ jobs:
       - name: Install dependencies
         working-directory: NotreHistoire
         run: npm install
-      - name: Create app icons from the default profile picture
+      - name: Test interface and generate profile-based icons
         working-directory: NotreHistoire
-        run: node create-icon.cjs
+        run: npm test
       - name: Build Windows application
         working-directory: NotreHistoire
         run: npm run dist
