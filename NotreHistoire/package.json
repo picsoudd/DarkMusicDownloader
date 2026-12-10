@@ -1,14 +1,16 @@
 {
   "name": "notre-histoire",
-  "version": "1.0.0",
-  "description": "Compteur de couple",
+  "version": "1.1.0",
+  "description": "Compteur de couple et calendrier de souvenirs",
   "main": "main.cjs",
   "scripts": {
     "dist": "electron-builder --win portable"
   },
   "devDependencies": {
     "electron": "^34.0.0",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "^25.1.8",
+    "sharp": "^0.33.5",
+    "png-to-ico": "^2.1.8"
   },
   "build": {
     "appId": "fr.picsoudd.notrehistoire",
@@ -17,12 +19,14 @@
       "index.html",
       "manifest.webmanifest",
       "sw.js",
-      "main.cjs"
+      "main.cjs",
+      "icon.png"
     ],
     "directories": {
       "output": "dist"
     },
     "win": {
+      "icon": "icon.ico",
       "target": [
         "portable"
       ],
