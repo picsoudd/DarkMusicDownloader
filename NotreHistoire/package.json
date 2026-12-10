@@ -4,7 +4,8 @@
   "description": "Compteur de couple et calendrier de souvenirs",
   "main": "main.cjs",
   "scripts": {
-    "dist": "electron-builder --win portable"
+    "dist": "electron-builder --win portable",
+    "test": "node test-build.cjs && node create-icon.cjs"
   },
   "devDependencies": {
     "electron": "^34.0.0",
