@@ -3,7 +3,15 @@
   "short_name": "Notre histoire",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#17132d",
-  "theme_color": "#17132d",
-  "description": "Notre compteur d'amour et nos moments spéciaux"
+  "background_color": "#080611",
+  "theme_color": "#080611",
+  "description": "Notre compteur de couple et nos souvenirs",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
