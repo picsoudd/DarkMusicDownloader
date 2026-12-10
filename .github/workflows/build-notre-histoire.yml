@@ -21,9 +21,7 @@ jobs:
         run: npm install
       - name: Create app icons from the default profile picture
         working-directory: NotreHistoire
-        shell: pwsh
-        run: |
-          node -e "const fs=require('fs');const s=fs.readFileSync('index.html','utf8');const m=s.match(/const DEFAULT_AVATAR=(\"data:image\\/jpeg;base64,[^\"]+\");/);if(!m)throw new Error('Default profile image not found');const u=JSON.parse(m[1]);const sharp=require('sharp');const pngToIco=require('png-to-ico');sharp(Buffer.from(u.split(',')[1],'base64')).png().toFile('icon.png').then(async()=>fs.writeFileSync('icon.ico',await pngToIco('icon.png'))).catch(e=>{console.error(e);process.exit(1)})"
+        run: node create-icon.cjs
       - name: Build Windows application
         working-directory: NotreHistoire
         run: npm run dist
