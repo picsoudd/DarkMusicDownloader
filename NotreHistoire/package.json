@@ -5,7 +5,7 @@
   "main": "main.cjs",
   "scripts": {
     "dist": "electron-builder --win portable",
-    "test": "node test-build.cjs && node create-icon.cjs"
+    "test": "node test-build.cjs"
   },
   "devDependencies": {
     "electron": "^34.0.0",
@@ -27,7 +27,6 @@
       "output": "dist"
     },
     "win": {
-      "icon": "icon.ico",
       "target": [
         "portable"
       ],
