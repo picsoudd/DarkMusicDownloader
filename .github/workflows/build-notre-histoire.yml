@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         working-directory: NotreHistoire
         run: npm install
-      - name: Test interface and generate profile-based icons
+      - name: Test interface (app icon generation skipped)
         working-directory: NotreHistoire
         run: npm test
       - name: Build Windows application
