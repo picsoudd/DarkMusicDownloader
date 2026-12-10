@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const html = fs.readFileSync('index.html', 'utf8');
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 assert.match(html, /Notre histoire a commencé il y a/);
-assert.match(html, /jours et ça continue ❤️/);
+assert.match(html, /jours et ça va continuer ❤️/);
 assert.doesNotMatch(html, /jours… et elle continue/);
 assert.match(html, /id="setup"/);
 assert.match(html, /id="firstStart" type="datetime-local"/);
